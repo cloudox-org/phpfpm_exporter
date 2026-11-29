@@ -4,8 +4,8 @@
 
 Name: phpfpm_exporter
 Version: 2.2.0
-Release: 1%{?dist}
-Summary: A prometheus exporter for PHP-FPM. The exporter connects directly to PHP-FPM and exports the metrics via HTTP
+Release: 2%{?dist}
+Summary: Prometheus exporter for PHP-FPM metrics
 License: ASL 2.0
 URL:     https://github.com/hipages/php-fpm_exporter
 
@@ -17,7 +17,7 @@ Source2: %{name}.default
 Requires(pre): shadow-utils
 
 %description
-A prometheus exporter for PHP-FPM
+Prometheus exporter for PHP-FPM
 
 %prep
 %setup -q -D -c php-fpm_exporter_%{version}_linux_amd64
@@ -55,5 +55,8 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
-* Thu Apr 23 2026 Ivan Garcia <igarcia@cloudox.org> - 2.2.0
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 2.2.0-2
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- Fix spec typos and normalize summary/changelog
+* Thu Apr 23 2026 Ivan Garcia <igarcia@cloudox.org> - 2.2.0-1
 - Initial packaging for the 2.2.0 branch
